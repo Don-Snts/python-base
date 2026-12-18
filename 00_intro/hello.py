@@ -9,6 +9,9 @@ Make sure the LANG variable is properly configured example:
 
     export LANG=pt_br
 
+or specify it using the `--lang` argument in the CLI
+
+Otherwise, the user will have to type
 
 Execution:
 
@@ -16,13 +19,36 @@ Execution:
     or
     ./hello.py
 """
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __author__ = "Don"
 __license__ = "Unlicense"
 
 import os
+import sys
 
-current_language = os.getenv("LANG","en_US")[:5] #slice table
+arguments = {
+    "lang": None,
+    "count": 1,
+}
+
+for arg in sys.argv[1:]:
+    # TODO: Tratar ValueError
+    key,value = arg.split("=")
+    key = key.lstrip("-").strip()
+    value = value.strip()
+    if key not in arguments:
+        print(f"Invalid option `{key}`")
+        sys.exit()
+    arguments[key] = value
+
+current_language = arguments["lang"]
+if current_language is None:    
+    current_language = os.getenv("LANG")
+    # TODO: Usar repetição
+    if "LANG" is os.environ:
+        current_language = input("Choose a language:")
+
+current_language = current_language[:5]
 
 message = {
     "en_US": "Hello, World!",
@@ -35,4 +61,4 @@ message = {
 # sets (Hash TAble) - O(1) - constante
 # dicts (Hash table)
   
-print(message[current_language]) 
+print(message[current_language] * int(arguments["count"])) 
