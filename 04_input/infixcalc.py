@@ -23,11 +23,15 @@ operation: sum
 n1: 5
 n2: 4
 9
+
+The results will be salved in `infixcalc.log`
 """
 __version__ ="0.1.0"
 __author__ = "Don"
 
 import sys
+import os 
+from datetime import datetime
 
 arguments = sys.argv[1:]
 
@@ -60,7 +64,7 @@ for num in nums:
     else:     
         num = int(num)
     validated_nums.append(num)
- n1,n2 = validated_nums
+n1,n2 = validated_nums
 
 #TODO: user dict de funcoes
 
@@ -76,4 +80,11 @@ elif operation == "mul":
 elif operation == "div":
     result = n1 / n2
 
+path = os.curdir
+filepath = os.path.join(path,"infixcalc.log")
+timestamp = datetime.now().isoformat()
+user = os.getenv("USER","anonymous")
+with open(filepath, "a") as file_:
+    file_.write(f"{timestamp} - {user} - {operation}, {n1}, {n2} = {result}\n")
+    
 print(f"O resultado é {result}")
