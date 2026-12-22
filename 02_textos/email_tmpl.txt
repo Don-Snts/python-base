@@ -1,0 +1,11 @@
+Hello, %(name)s
+ 
+Are you interested in buying %(product)s?
+
+This product is great for solving %(text)s
+ 
+Click now on %(link)s
+ 
+Only %(quantity)d avaliable!
+
+Special price %(price).2f
