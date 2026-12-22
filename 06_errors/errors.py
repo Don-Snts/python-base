@@ -2,19 +2,18 @@
 import os
 import sys
 
-# LBYL - Look Before You Leap
+# EAFP - Easy to ASk Forgiveness than permission
+# (É mais fácil pedir perdão do que permissão)
 
-if os.path.exists("names.txt"):
-    print("O arquivo existe")
-    input("...")  # Race Condition
-    names = open("names.txt").readlines()
-else:
-    print("[Error] File names.txt not found.")
+try:
+    names = open("names.txt").readlines() 
+except FileNotFoundError as e: 
+    print(f"[Error] {str(e)}")
     sys.exit(1)
-    
+    #TODO: usar retry   
  
-if len(names) >= 3:
+try:
     print(names[2])
-else:
+except: #Bare except 
     print("[Error] Missing name in the list")
     sys.exit(1)
