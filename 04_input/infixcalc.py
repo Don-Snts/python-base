@@ -40,12 +40,13 @@ if not arguments:
     n1 = float(input("n1:"))
     n2 = float(input("n2:"))
     arguments = [operation, n1, n2]
-elif len(arguments) != 3:
+    
+if len(arguments) != 3:
     print("invalid number of arguments")
     print("ex: `num 5 5`")
     sys.exit(1)
-
-operation, *nums = arguments
+else:
+    operation, *nums = arguments
 
 valid_operations = ("sum","sub","mul","div")
 
@@ -84,7 +85,13 @@ path = os.curdir
 filepath = os.path.join(path,"infixcalc.log")
 timestamp = datetime.now().isoformat()
 user = os.getenv("USER","anonymous")
-with open(filepath, "a") as file_:
-    file_.write(f"{timestamp} - {user} - {operation}, {n1}, {n2} = {result}\n")
-    
+
 print(f"O resultado é {result}")
+
+try:
+    with open(filepath, "a") as file_:
+        file_.write(f"{timestamp} - {user} - {operation}, {n1}, {n2} = {result}\n")
+except PermissionError as e:
+
+    print(str(e))    
+    sys.exit(1)

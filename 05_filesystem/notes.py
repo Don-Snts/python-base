@@ -28,17 +28,23 @@ if arguments[0] not in cmds:
 
 
 if arguments[0] == "read":
-
-    for line in open(filepath):
-        title, tag, text = line.split("\t")
-        if tag.lower() == arguments[1].lower():
-            print(f"title: {title}")
-            print(f"text: {text}")
-            print("-" * 30)
-            print()
-
+    try:
+        for line in open(filepath):
+            title, tag, text = line.split("\t")
+            if tag.lower() == arguments[1].lower():
+                print(f"title: {title}")
+                print(f"text: {text}")
+                print("-" * 30)
+                print()
+    except FileNotFoundError as e:
+        print(str(e))
+        sys.exit(1)
 if arguments[0] == "new":
-    title = arguments[1]
+    try:
+        title = arguments[1]
+    except IndexError as e:
+        title = input("What is the title:").strip().title()
+        
     text = [
         f"{title}",
         input("tag:").strip(),

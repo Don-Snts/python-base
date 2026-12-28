@@ -32,25 +32,37 @@ arguments = {
 }
 
 for arg in sys.argv[1:]:
-    # TODO: Tratar ValueError
-    key,value = arg.split("=")
+    try:
+        key,value = arg.split("=")
+    except ValueError as e:
+        #TODO: SUBSTUIR POR LOGGING
+        print(f"[ERRO] {str(e)}")
+        print("you need to use `=` ")
+        print(f"you passed {arg}")
+        print("try with --key=value")
+        sys.exit(1)
+            
     key = key.lstrip("-").strip()
     value = value.strip()
+    
     if key not in arguments:
         print(f"Invalid option `{key}`")
-        sys.exit()
+        sys.exit()        
+        
     arguments[key] = value
-
+    
 current_language = arguments["lang"]
+
 if current_language is None:    
-    current_language = os.getenv("LANG")
     # TODO: Usar repetição
-    if "LANG" is os.environ:
-        current_language = input("Choose a language:")
+    if "LANG" in os.environ:
+        current_language = os.getenv("LANG")
+    else:
+        current_language = input("Choose a language:")    
 
 current_language = current_language[:5]
 
-message = {
+msg = {
     "en_US": "Hello, World!",
     "pt_BR": "Olá, Mundo!",
     "it_IT": "Ciao, Mondo!",
@@ -58,7 +70,13 @@ message = {
     "fr_FR": "Bonjour, Monde!",
 }
 
-# sets (Hash TAble) - O(1) - constante
-# dicts (Hash table)
+#EAFP
+
+try:
+    message= msg[current_language]
+except KeyError as e:
+    print(f"[ERRO] str(e)")
+    print(f"Language is insvalid, choose from {list(msg.keys())}")
+    sys.exit(1)
   
-print(message[current_language] * int(arguments["count"])) 
+print(message * int(arguments["count"])) 
